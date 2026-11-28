@@ -418,7 +418,7 @@ class data(object):
         else:
             f = x.decode().replace("'", "").replace("D", "E")
         try:
-            f = np.float(f)
+            f = np.float64(f)
         except ValueError:
             pass
 
