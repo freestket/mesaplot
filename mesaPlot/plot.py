@@ -5633,22 +5633,22 @@ class plot(object):
                 )
 
                 # manage hatches and colors
-                num_collections = len(filled_contours.collections)
+                paths = filled_contours.get_paths()
+                num_collections = len(paths)
                 patterns = (mix_hatch_patterns * (num_collections // len(mix_hatch_patterns) + 1))[:num_collections]
                 colors = (mix_hatch_colors * (num_collections // len(mix_hatch_colors) + 1))[:num_collections]
 
                 # applying hatches and colors dynamically
-                for collection, hatch, color in zip(filled_contours.collections, patterns, colors):
-                    for path in collection.get_paths():
-                        patch = PathPatch(
-                            path,
-                            edgecolor=color,
-                            facecolor='none',
-                            hatch=hatch,
-                            linewidth=0.5,
-                            alpha=1.0,
-                        )
-                        ax.add_patch(patch)        # Add the patch to the axes
+                for path, hatch, color in zip(paths, patterns, colors):
+                    patch = PathPatch(
+                        path,
+                        edgecolor=color,
+                        facecolor='none',
+                        hatch=hatch,
+                        linewidth=0.5,
+                        alpha=1.0,
+                    )
+                    ax.add_patch(patch) # Add the patch to the axes
                 ax.contour(lin_x, data_y, mix_data.T, colors=mix_hatch_colors, norm=mixNorm)
             else:
                 ax.imshow(
